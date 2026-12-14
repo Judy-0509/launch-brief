@@ -1,0 +1,13 @@
+{
+  "name": "launch-brief",
+  "version": "1.0.0",
+  "description": "신제품 발표를 애플 스타일 스크롤형 HTML 출시 분석 페이지(제품·반응·경쟁 구도)로 만든다",
+  "license": "MIT",
+  "author": {
+    "name": "Judy-0509",
+    "url": "https://github.com/Judy-0509"
+  },
+  "icon": ".claude-plugin/icon.png",
+  "homepage": "https://github.com/Judy-0509/launch-brief",
+  "repository": "https://github.com/Judy-0509/launch-brief"
+}

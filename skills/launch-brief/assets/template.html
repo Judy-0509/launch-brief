@@ -1,0 +1,482 @@
+{#- Launch Brief template. Rendered by scripts/build.py with data/<slug>.json -#}
+{%- set T = theme -%}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ meta.title }}</title>
+<style>
+@font-face{font-family:"Pretendard";src:url(data:font/woff2;base64,__FONT__) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --bg:#fbfbfd;--panel:#f2f2f5;--surface:#ffffff;--ink:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;
+  --accent:{{ T.accent }};--kr:{{ T.series_kr or T.accent }};--en:{{ T.series_en }};
+  --good:{{ T.good or T.accent }};--mixed:#6e6e73;--bad:#c4301c;--star:#f5b300;
+  --plate:#f2f2f5;--plate-ss:transparent;
+  --hero-bg:{{ T.hero_bg }};--hero-ink:{{ T.hero_ink }};--hero-muted:{{ T.hero_muted }};--hero-card:{{ T.hero_card }};
+  --hero-line:{{ T.hero_line }};--hero-accent:{{ T.hero_accent }};--hero-chip:{{ T.hero_chip }};
+  --hero-title:{{ T.hero_title }};--hero-tag:{{ T.hero_tag }};
+  --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#000;--panel:#161618;--surface:#1c1c1e;--ink:#f5f5f7;--muted:#a1a1a6;--line:#38383a;
+  --accent:{{ T.accent_dark }};--kr:{{ T.series_kr_dark or T.accent_dark }};--en:{{ T.series_en_dark or T.series_en }};
+  --good:{{ T.good_dark or T.accent_dark }};--mixed:#a1a1a6;--bad:#ff6961;--star:#ffd60a;
+  --plate:#d1d1d6;--plate-ss:#d1d1d6;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6;letter-spacing:-0.01em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,figure,dl,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+img{max-width:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3{text-wrap:balance}
+
+.gnav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.gnav-in{max-width:1180px;margin:0 auto;padding:0 24px;height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.gnav-title{font-size:15px;font-weight:700}
+.gnav-title span{color:var(--muted);font-weight:500;margin-left:8px}
+.gnav-links{display:flex;gap:22px;font-size:13px}
+.gnav-links a{color:var(--muted)}
+.gnav-links a[aria-current="true"]{color:var(--ink);font-weight:600}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--accent)}
+
+.hero{background:var(--hero-bg);color:var(--hero-ink);padding:96px 24px 72px}
+.hero-in{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.hero-eyebrow{font-size:15px;font-weight:600;color:var(--hero-muted);letter-spacing:0.02em}
+.hero h1{font-size:clamp(48px,8vw,104px);font-weight:800;letter-spacing:-0.045em;line-height:1.02;background:var(--hero-title);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-tag{font-size:clamp(26px,3.4vw,44px);font-weight:700;letter-spacing:-0.03em;line-height:1.15;background:var(--hero-tag);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:clamp(17px,1.6vw,20px);color:var(--hero-muted);line-height:1.55}
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px}
+.chip{font-size:14px;font-weight:600;padding:6px 14px;border-radius:999px;color:var(--hero-ink);background:var(--hero-chip)}
+.chip b{color:var(--hero-accent);font-weight:800}
+.hero-img{width:100%;max-width:860px;margin-top:40px;border-radius:28px;overflow:hidden;background:var(--hero-card)}
+.hero-img img{display:block;width:100%;height:auto}
+.duo{display:grid;grid-template-columns:repeat({{ (hero.cards or [1,1])|length }},1fr);gap:20px;width:100%;margin-top:44px}
+.pcard{background:var(--hero-card);border-radius:28px;padding:14px 14px 28px;display:flex;flex-direction:column;gap:22px;text-align:left}
+.pimg{border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:#d9d9dc}
+.pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.pc-cap{display:flex;flex-direction:column;gap:14px;padding:0 18px}
+.pc-brand{font-size:28px;font-weight:800;letter-spacing:-0.02em}
+.pc-sub{font-size:15px;color:var(--hero-muted)}
+.pc-rows{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:15px}
+.pc-rows dt{color:var(--hero-muted)}
+.pc-rows dd{margin:0;font-weight:600}
+.strip{display:grid;grid-template-columns:repeat({{ hero.strip|length }},1fr);width:100%;margin-top:28px}
+.strip div{padding:22px 12px;display:flex;flex-direction:column;gap:4px;align-items:center;border-left:1px solid var(--hero-line)}
+.strip div:first-child{border-left:0}
+.strip b{font-size:clamp(22px,2.4vw,32px);font-weight:800;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+.strip span{font-size:13px;color:var(--hero-muted)}
+.hero-note{font-size:13px;color:var(--hero-muted)}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.summary{padding:104px 0 40px}
+.kicker{font-size:15px;font-weight:700;color:var(--accent);letter-spacing:0.01em}
+.summary h2{font-size:clamp(30px,4.2vw,52px);font-weight:800;letter-spacing:-0.035em;line-height:1.18;margin-top:12px;max-width:26ch}
+.sum-grid{display:grid;grid-template-columns:repeat({{ summary['items']|length }},1fr);gap:32px;margin-top:56px}
+.sum-item{display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:2px solid var(--ink);color:var(--ink)}
+.sum-item:hover{text-decoration:none}
+.sum-item:hover .sum-go{text-decoration:underline}
+.sum-no{font-size:13px;font-weight:700;color:var(--muted)}
+.sum-t{font-size:21px;font-weight:800;letter-spacing:-0.02em;line-height:1.32}
+.sum-x{font-size:15px;color:var(--muted);line-height:1.6}
+.sum-go{font-size:14px;font-weight:600;color:var(--accent);margin-top:auto}
+
+.body-grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;padding:64px 0 40px}
+.rail{position:sticky;top:92px;align-self:start}
+.rail ol{display:flex;flex-direction:column;gap:4px;border-left:2px solid var(--line)}
+.rail a{display:flex;gap:12px;align-items:baseline;padding:10px 0 10px 18px;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);font-size:16px;font-weight:600}
+.rail a:hover{text-decoration:none;color:var(--ink)}
+.rail a[aria-current="true"]{color:var(--ink);border-left-color:var(--accent)}
+.rn{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.rail a[aria-current="true"] .rn{color:var(--accent)}
+.rail-foot{margin-top:22px;font-size:13px;color:var(--muted);line-height:1.5}
+main{display:flex;flex-direction:column;gap:128px;min-width:0}
+.sec{scroll-margin-top:84px;display:flex;flex-direction:column;gap:28px}
+.sec h2{font-size:clamp(28px,3.6vw,44px);font-weight:800;letter-spacing:-0.035em;line-height:1.2;max-width:24ch}
+.lead{font-size:19px;line-height:1.65;color:var(--muted);max-width:62ch}
+.lead strong{color:var(--ink);font-weight:700}
+.lead.lines{line-height:1.8;max-width:none}
+.sec h3{font-size:22px;font-weight:800;letter-spacing:-0.02em;margin-top:28px}
+.h3-sub{font-size:15px;color:var(--muted);margin-top:-18px}
+.note{font-size:13px;color:var(--muted);line-height:1.55}
+
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 20px}
+.fitem{display:flex;flex-direction:column;gap:12px}
+.scene{position:relative;aspect-ratio:3/2;border-radius:20px;overflow:hidden;background:var(--panel)}
+.scene img{width:100%;height:100%;object-fit:cover;display:block}
+.bub{position:absolute;max-width:74%;font-size:13px;font-weight:600;line-height:1.38;padding:8px 12px;border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bub.me{background:#0a84ff;color:#fff;border-bottom-right-radius:5px}
+.bub.ai{background:rgba(18,18,20,.66);color:#fff;border-bottom-left-radius:5px}
+.bub.her{background:rgba(255,255,255,.92);color:#1d1d1f;border-bottom-left-radius:5px}
+.bub.ai i{display:block;font-style:normal;font-size:11px;font-weight:700;color:#9ecbff;margin-bottom:1px}
+.tr{right:12px;top:12px}.tl{left:12px;top:12px}.bl{left:12px;bottom:12px}.br{right:12px;bottom:12px}.tl2{left:12px;top:48px}.tr2{right:12px;top:46px}
+.badge{position:absolute;left:12px;top:12px;font-size:11px;font-weight:800;letter-spacing:0.03em;color:#fff;background:rgba(0,0,0,.6);padding:5px 11px;border-radius:999px}
+.badge b{color:#9ecbff;font-weight:800}
+.fitem b.ft{font-size:18px;font-weight:800;letter-spacing:-0.02em}
+.fitem p{font-size:15px;color:var(--muted);line-height:1.45;margin-top:-6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:12px 14px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+td.rowh{font-weight:600;white-space:nowrap}
+.spec{font-size:14px}
+.spec th,.spec td{padding:11px 10px}
+.spec td{font-variant-numeric:tabular-nums;line-height:1.4}
+.spec tr.mdl th{white-space:normal;line-height:1.3}
+.spec tr.grp th{border-bottom:0;padding:0 14px 8px;font-size:13px}
+.spec th.g-core{color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent);padding-bottom:10px}
+.spec th.g-ref{color:var(--muted);box-shadow:inset 0 -3px 0 var(--line);padding-bottom:10px}
+.spec tr.mdl th{vertical-align:bottom;padding-top:14px;border-bottom:2px solid var(--ink)}
+.spec tr.mdl img{display:block;height:44px;width:auto;max-width:110px;object-fit:contain;margin-bottom:8px;background:var(--plate-ss);border-radius:8px}
+.spec .core{background:color-mix(in srgb,var(--accent) 4%,transparent)}
+.spec .ss{background:color-mix(in srgb,var(--accent) 10%,transparent);font-weight:700}
+.spec th.ss{color:var(--accent)}
+.spec .ref{color:var(--muted)}
+.spec .gap{border-left:2px solid var(--line)}
+.star{width:12px;height:12px;fill:var(--star);vertical-align:super;margin-left:3px}
+
+.pfig{border-radius:24px;overflow:hidden;overflow-x:auto}
+.pfig svg{display:block;width:100%;height:auto;min-width:680px}
+.pf-bg{fill:{{ T.figure_bg or '#ffffff' }}}
+.pf-ln{fill:none;stroke:#1d1d1f;stroke-width:1.4}
+.pf-t{font-family:var(--font);font-size:24px;font-weight:800;fill:#1d1d1f;letter-spacing:-0.02em}
+.pf-b{font-family:var(--font);font-size:19px;font-weight:500;fill:#515154}
+.pf-k{fill:#1d1d1f;font-weight:700}
+.pb-ring{fill:#fff;opacity:.85}.pb-dot{fill:{{ T.callout_dot or '#0071e3' }}}
+.pb-n{font-family:var(--font);font-size:14px;font-weight:800;fill:#fff;text-anchor:middle}
+.sw-list{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;line-height:1.5}
+.sw-list b{font-weight:800;margin-right:4px}
+.sw-list span{color:var(--muted)}
+
+.voices{display:grid;grid-template-columns:repeat({{ 4 }},1fr);gap:28px}
+.voice{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:3px solid var(--ink)}
+.voice.kr{border-top-color:var(--kr)}.voice.en{border-top-color:var(--en)}
+.v-who b{display:block;font-size:15px;font-weight:800;line-height:1.3}
+.v-who span{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.v-say{font-size:22px;font-weight:800;letter-spacing:-0.025em;line-height:1.3}
+.v-say span{display:block;white-space:nowrap}
+.v-x{font-size:14px;color:var(--muted);line-height:1.55}
+.tags{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.6;word-break:keep-all}
+.tags span{white-space:nowrap;margin-right:6px}.tags span:last-child{margin-right:0}
+
+.board{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.zone{display:flex;flex-direction:column;gap:18px}
+.z-h{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:3px solid currentColor;font-size:15px;font-weight:800}
+.z-h em{font-style:normal;font-size:13px;font-weight:600;opacity:.8}
+.z-good{color:var(--good)}.z-mixed{color:var(--mixed)}.z-bad{color:var(--bad)}
+.topic{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;color:var(--ink)}
+.t-ic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.t-ic svg{width:26px;height:26px}
+.z-good .t-ic{background:color-mix(in srgb,var(--good) 12%,transparent);color:var(--good)}
+.z-mixed .t-ic{background:color-mix(in srgb,var(--mixed) 15%,transparent);color:var(--mixed)}
+.z-bad .t-ic{background:color-mix(in srgb,var(--bad) 12%,transparent);color:var(--bad)}
+.t-name{font-size:16px;font-weight:800}
+.t-q{font-size:14px;color:var(--muted);line-height:1.5;margin-top:2px}
+.topic .tags{margin-top:6px}
+
+.press{position:relative;display:flex;flex-direction:column;gap:32px}
+.plg{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--muted)}
+.plg span{display:inline-flex;align-items:center;gap:8px}
+.plg i{width:12px;height:12px;border-radius:3px}
+.pgrp{display:flex;flex-direction:column;gap:18px;padding-top:16px;border-top:2px solid var(--ink)}
+.pg-h{margin-bottom:4px}
+.pg-h b{display:block;font-size:24px;font-weight:800;letter-spacing:-0.02em}
+.pg-h p{font-size:15px;color:var(--muted);margin-top:4px}
+.pb{display:grid;grid-template-columns:128px minmax(0,1fr) 30px 56px;gap:6px 16px;align-items:center}
+.pb .lb{font-size:15px;font-weight:700}
+.pb .trk{display:flex;gap:2px;height:12px;background:var(--panel);border-radius:0 4px 4px 0}
+.pb .trk i{display:block;height:100%;cursor:default}
+.pb .trk .k{background:var(--kr)}
+.pb .trk .e{background:var(--en);border-radius:0 4px 4px 0}
+.pb em{font-style:normal;font-size:15px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+.pb small{grid-column:2/-1;grid-row:2;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb small b{font-weight:700;color:var(--ink);margin-right:8px}
+.sent{justify-self:end;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.sent.g{color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}
+.sent.b{color:var(--bad);background:color-mix(in srgb,var(--bad) 11%,transparent)}
+.sent.n,.sent.m{color:var(--mixed);background:color-mix(in srgb,var(--mixed) 14%,transparent)}
+
+.chart{background:var(--panel);border-radius:0;padding:24px 24px 16px;position:relative}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--muted);margin-bottom:8px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--font);font-size:13px;fill:var(--muted)}
+.chart .grid line{stroke:var(--line);stroke-width:1}
+.chart .axis{stroke:var(--muted);stroke-width:1}
+.chart .lbl{fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--panel);stroke-width:5px}
+.chart .lbl2,.chart .shr{paint-order:stroke;stroke:var(--panel);stroke-width:5px}
+.chart .acc{fill:var(--accent);font-weight:800;font-size:14px}
+.chart .shr{fill:var(--ink);font-weight:800;font-size:16px}
+.plate{fill:var(--plate)}.plate-ss{fill:var(--plate-ss)}
+.ssbg{fill:color-mix(in srgb,var(--accent) 10%,var(--panel))}
+.hit{fill:transparent;cursor:pointer}
+.hit:focus{outline:none}
+.tip{position:absolute;z-index:5;pointer-events:none;opacity:0;transition:opacity .12s;background:var(--surface);color:var(--ink);font-size:13px;line-height:1.45;padding:10px 12px;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.14);transform:translate(-50%,calc(-100% - 12px));white-space:nowrap}
+.tip b{display:block;font-size:14px}
+
+footer{border-top:1px solid var(--line);margin-top:96px;padding:48px 0 80px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;font-size:13px;color:var(--muted);line-height:1.7}
+.foot h4{font-size:13px;color:var(--ink);margin:0 0 10px}
+.foot li{margin-bottom:6px}
+
+@media (max-width:1060px){
+  .body-grid{grid-template-columns:1fr;gap:0}
+  .rail{display:none}
+  .voices{grid-template-columns:1fr 1fr}
+  .board{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .gnav-links{display:none}
+  .hero{padding:72px 20px 56px}
+  .duo,.foot,.sum-grid,.voices,.feat{grid-template-columns:1fr}
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .strip div{border-left:0}
+  .pb{grid-template-columns:96px 1fr 28px 52px}
+  .pb small{white-space:normal}
+}
+</style>
+</head>
+<body>
+{%- macro icon(name) -%}
+{%- set P = {
+ 'glasses':'<circle cx="6" cy="14" r="3.5"/><circle cx="18" cy="14" r="3.5"/><path d="M9.5 14h5M2.5 13l2-6M21.5 13l-2-6"/>',
+ 'tag':'<path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+ 'chat':'<path d="M4 5h16v10H9l-5 4z"/>',
+ 'sparkle':'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+ 'battery':'<rect x="3" y="8" width="16" height="8" rx="2"/><path d="M21 11v2M6 11v2"/>',
+ 'phone':'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+ 'camera':'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ 'link':'<circle cx="9" cy="12" r="4"/><circle cx="15" cy="12" r="4"/>',
+ 'weight':'<path d="M6 8h12l2 12H4z"/><circle cx="12" cy="6" r="2.5"/>',
+ 'fold':'<path d="M4 5l8 2v13l-8-2zM20 5l-8 2v13l8-2z"/>',
+ 'split':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/>',
+ 'chip':'<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+ 'finger':'<path d="M8 21c-1.5-2-2-4.5-2-7a6 6 0 0112 0M12 13v8M9 9.5a3 3 0 016 0v3.5M15.5 21c.5-1.5.5-3 .5-4"/>',
+ 'crack':'<rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M9 6l3 4-2 3 4 5"/>',
+ 'box':'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+ 'apps':'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+ 'shield':'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+ 'eye':'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ 'speed':'<path d="M4 16a8 8 0 1116 0"/><path d="M12 16l4-5"/>'} -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ (P[name] or P['sparkle'])|safe }}</svg>
+{%- endmacro -%}
+{%- set STAR = '<svg class="star" viewBox="0 0 24 24" aria-label="우위"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>' -%}
+
+<header class="gnav">
+  <div class="gnav-in">
+    <p class="gnav-title">{{ meta.nav_title }}<span>{{ meta.nav_sub }}</span></p>
+    <nav class="gnav-links" aria-label="섹션">
+      <a href="#summary">요약</a>
+      {%- for s in sections %}
+      <a href="#{{ s.id }}">{{ s.rail }}</a>
+      {%- endfor %}
+    </nav>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<section class="hero" aria-label="제품 소개">
+  <div class="hero-in">
+    <p class="hero-eyebrow">{{ hero.eyebrow|safe }}</p>
+    <h1>{{ hero.title }}</h1>
+    <p class="hero-tag">{{ hero.tagline|safe }}</p>
+    <p class="hero-sub">{{ hero.sub|safe }}</p>
+    <div class="hero-meta">{% for c in hero.chips %}<span class="chip">{{ c|safe }}</span>{% endfor %}</div>
+    {%- if hero.image %}
+    <figure class="hero-img"><img src="{{ hero.image|img }}" alt="{{ hero.image_alt }}"></figure>
+    {%- endif %}
+    {%- if hero.cards %}
+    <div class="duo">
+      {%- for c in hero.cards %}
+      <article class="pcard">
+        <div class="pimg"><img src="{{ c.img|img }}" alt="{{ c.alt }}"></div>
+        <div class="pc-cap">
+          <div><p class="pc-brand">{{ c.brand }}</p><p class="pc-sub">{{ c.sub }}</p></div>
+          <dl class="pc-rows">{% for k,v in c.rows %}<dt>{{ k }}</dt><dd>{{ v|safe }}</dd>{% endfor %}</dl>
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    <div class="strip" aria-label="핵심 사양">{% for b,l in hero.strip %}<div><b>{{ b|safe }}</b><span>{{ l }}</span></div>{% endfor %}</div>
+    <p class="hero-note">{{ hero.note }}</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="summary" id="summary" aria-labelledby="sum-h">
+    <p class="kicker">Executive Summary</p>
+    <h2 id="sum-h">{{ summary.title|safe }}</h2>
+    <div class="sum-grid">
+      {%- for it in summary['items'] %}
+      <a class="sum-item" href="#{{ sections[loop.index0].id }}">
+        <p class="sum-no">{{ '%02d'|format(loop.index) }} {{ sections[loop.index0].rail }}</p>
+        <p class="sum-t">{{ it.t|safe }}</p>
+        <p class="sum-x">{{ it.x|safe }}</p>
+        <p class="sum-go">{{ it.go }} →</p>
+      </a>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <div class="body-grid">
+    <nav class="rail" aria-label="본문 목차">
+      <ol>
+        {%- for s in sections %}
+        <li><a href="#{{ s.id }}"><span class="rn">{{ '%02d'|format(loop.index) }}</span><span>{{ s.rail }}</span></a></li>
+        {%- endfor %}
+      </ol>
+      <p class="rail-foot">{{ meta.rail_foot|safe }}</p>
+    </nav>
+
+    <main>
+      {%- for s in sections %}
+      {%- set sn = loop.index %}
+      <section class="sec" id="{{ s.id }}" aria-labelledby="{{ s.id }}-h">
+        <p class="kicker">{{ '%02d'|format(sn) }} · {{ s.rail }}</p>
+        <h2 id="{{ s.id }}-h">{{ s.title|safe }}</h2>
+        {%- if s.lead %}<p class="lead">{{ s.lead|safe }}</p>{% endif %}
+
+        {%- for b in s.blocks %}
+        {%- if b.title %}<h3>{{ b.title|safe }}</h3>{% endif %}
+        {%- if b.sub %}<p class="h3-sub">{{ b.sub|safe }}</p>{% endif %}
+        {%- for p in (b.lead or []) %}<p class="lead lines">{{ p|safe }}</p>{% endfor %}
+
+        {%- if b.type == 'features' %}
+        <div class="feat">
+          {%- for f in b['items'] %}
+          <figure class="fitem">
+            <div class="scene">
+              <img src="{{ f.img|img }}" alt="{{ f.alt or f.name }}">
+              {%- if f.badge %}<span class="badge">{{ f.badge|safe }}</span>{% endif %}
+              {%- for bb in (f.bubbles or []) %}<span class="bub {{ bb.cls }} {{ bb.pos }}">{% if bb.label %}<i>{{ bb.label }}</i>{% endif %}{{ bb.text }}</span>{% endfor %}
+            </div>
+            <figcaption><b class="ft">{{ f.name }}</b><p>{{ f.cap }}</p></figcaption>
+          </figure>
+          {%- endfor %}
+        </div>
+
+        {%- elif b.type == 'spec' %}
+        <div class="tbl-wrap">
+          <table class="spec">
+            <thead>
+              <tr class="grp"><th></th>{% for g in b.groups %}<th colspan="{{ g.span }}" class="g-{{ g.cls }}{% if not loop.first %} gap{% endif %}">{{ g.label }}</th>{% endfor %}</tr>
+              <tr class="mdl"><th>항목</th>{% for m in b.models %}<th class="{{ m.cls }}{% if m.gap %} gap{% endif %}">{% if m.img %}<img src="{{ m.img|img }}" alt="">{% endif %}{{ m.name|safe }}</th>{% endfor %}</tr>
+            </thead>
+            <tbody>
+              {%- for r in b.rows %}
+              <tr><td class="rowh">{{ r.label }}</td>{% for c in r.cells %}{% set m = b.models[loop.index0] %}<td class="{{ m.cls }}{% if m.gap %} gap{% endif %}">{{ c|safe }}{% if loop.index0 in (r.star or []) %}{{ STAR|safe }}{% endif %}</td>{% endfor %}</tr>
+              {%- endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        {%- elif b.type == 'callout' %}
+        <figure class="pfig">{{ b.svg|safe }}</figure>
+        {%- if b.list %}
+        <div class="sw-list"><p><b>{{ b.list.label }}</b></p>{% for x in b.list['items'] %}<p><span>{{ x }}</span></p>{% endfor %}</div>
+        {%- endif %}
+
+        {%- elif b.type == 'voices' %}
+        <div class="voices">
+          {%- for v in b['items'] %}
+          <div class="voice {{ v.cls }}">
+            <div class="v-who"><b>{{ v.who }}</b><span>{{ v.when }}</span></div>
+            <p class="v-say">{% for l in v.say %}<span>{{ l }}</span>{% endfor %}</p>
+            <p class="v-x">{{ v.x|safe }}</p>
+            <p class="tags">{% for t in v.tags %}<span>#{{ t }}</span> {% endfor %}{% if v.more %}외 {{ v.more }}건{% endif %}</p>
+          </div>
+          {%- endfor %}
+        </div>
+
+        {%- elif b.type == 'topics' %}
+        <div class="board">
+          {%- for z in b.zones %}
+          <div class="zone z-{{ z.key }}">
+            <p class="z-h">{{ z.label }} <em>{{ z['items']|length }}개 주제</em></p>
+            {%- for t in z['items'] %}
+            <div class="topic">
+              <span class="t-ic">{{ icon(t.icon) }}</span>
+              <div><p class="t-name">{{ t.name }}</p><p class="t-q">{{ t.q|safe }}</p><p class="tags">{% for x in t.tags %}<span>#{{ x }}</span> {% endfor %}</p></div>
+            </div>
+            {%- endfor %}
+          </div>
+          {%- endfor %}
+        </div>
+
+        {%- elif b.type == 'press' %}
+        <div class="press" id="press-{{ s.id }}">
+          <div class="plg"><span><i style="background:var(--kr)"></i>국내 언론 {{ b.n_kr }}건</span><span><i style="background:var(--en)"></i>해외 언론 {{ b.n_en }}건</span><span>막대 전체 = {{ b.n_kr + b.n_en }}건</span></div>
+          {%- for g in b.groups %}
+          <div class="pgrp">
+            <div class="pg-h"><b>{{ g.name }}</b><p>{{ g.summary|safe }}</p></div>
+            {%- for r in g.rows %}
+            <div class="pb"><span class="lb">{{ r.label }}</span><div class="trk"><i class="k" style="width:{{ r.wk }}%" data-tip="{{ r.label }}|국내 {{ r.kr }}건 / {{ b.n_kr }}건"></i><i class="e" style="width:{{ r.we }}%" data-tip="{{ r.label }}|해외 {{ r.en }}건 / {{ b.n_en }}건"></i></div><em>{{ r.kr + r.en }}</em><span class="sent {{ r.sent }}">{{ {'g':'긍정','n':'중립','b':'부정','m':'엇갈림'}[r.sent] }}</span><small><b>국내 {{ r.kr }} · 해외 {{ r.en }}</b>{{ r.cap|safe }}</small></div>
+            {%- endfor %}
+          </div>
+          {%- endfor %}
+          <div class="tip" role="status" aria-live="polite"></div>
+        </div>
+
+        {%- elif b.type == 'positioning' %}
+        <div class="chart" id="chart-{{ s.id }}">
+          <div class="legend">{% for l in b.legend %}<span>{{ l }}</span>{% endfor %}</div>
+          {{ b.svg|safe }}
+          <div class="tip" role="status" aria-live="polite"></div>
+        </div>
+        {%- endif %}
+
+        {%- if b.note %}<p class="note">{{ b.note|safe }}</p>{% endif %}
+        {%- endfor %}
+      </section>
+      {%- endfor %}
+    </main>
+  </div>
+
+  <footer>
+    <div class="foot">
+      <div>
+        <h4>출처</h4>
+        <ul>{% for x in footer.sources %}<li>{% for l in x %}{% if not loop.first %} · {% endif %}{% if l[1] %}<a href="{{ l[1] }}">{{ l[0] }}</a>{% else %}{{ l[0] }}{% endif %}{% endfor %}</li>{% endfor %}</ul>
+      </div>
+      <div>
+        <h4>기준과 방법</h4>
+        <ul>{% for x in footer.methods %}<li>{{ x|safe }}</li>{% endfor %}</ul>
+        {%- if meta.org %}<p class="note" style="margin-top:16px">작성 {{ meta.org }}</p>{% endif %}
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var ids=["summary"{% for s in sections %},"{{ s.id }}"{% endfor %}];
+  var links=[].slice.call(document.querySelectorAll('.rail a,.gnav-links a'));
+  var prog=document.getElementById("progress");
+  function onScroll(){
+    var y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
+    prog.style.width=(h>0?y/h*100:0)+"%";
+    var cur=ids[0];
+    ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<160)cur=id;});
+    links.forEach(function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+cur?"true":"false");});
+  }
+  window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  function bind(box,sel,fn){
+    if(!box)return;var tip=box.querySelector(".tip");
+    box.querySelectorAll(sel).forEach(function(c){
+      function show(){var t=fn(c);tip.innerHTML="<b>"+t[0]+"</b>"+t[1];var cr=box.getBoundingClientRect(),r=c.getBoundingClientRect();tip.style.left=(r.left+r.width/2-cr.left)+"px";tip.style.top=(r.top-cr.top)+"px";tip.style.opacity="1"}
+      function hide(){tip.style.opacity="0"}
+      c.addEventListener("pointerenter",show);c.addEventListener("pointerleave",hide);c.addEventListener("focus",show);c.addEventListener("blur",hide);
+    });
+  }
+  document.querySelectorAll(".chart").forEach(function(b){bind(b,".hit",function(c){return [c.dataset.n,c.dataset.d]})});
+  document.querySelectorAll(".press").forEach(function(b){bind(b,".trk i",function(c){return c.dataset.tip.split("|")})});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "launch-brief",
+  "description": "신제품 출시 분석 HTML 페이지를 만드는 스킬",
+  "owner": {
+    "name": "Judy-0509",
+    "url": "https://github.com/Judy-0509"
+  },
+  "plugins": [
+    {
+      "name": "launch-brief",
+      "source": "./",
+      "description": "신제품 발표를 애플 스타일 스크롤형 HTML 출시 분석 페이지로 만든다"
+    }
+  ]
+}
