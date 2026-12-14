@@ -5,6 +5,7 @@ on:
     paths:
       - ".claude-plugin/plugin.json"
       - "skills/**"
+      - "samples/**"
       - ".github/workflows/release.yml"
   workflow_dispatch:
 permissions:
@@ -24,5 +25,10 @@ jobs:
         with:
           tag_name: v${{ steps.v.outputs.version }}
           name: launch-brief v${{ steps.v.outputs.version }}
-          files: dist/launch-brief.zip
+          files: |
+            dist/launch-brief.zip
+            samples/*.html
+          body: |
+            - `launch-brief.zip`: Claude 스킬. Claude 앱 Customize → Skills에서 업로드
+            - `sample-*.html`: 이 스킬로 만든 완성 예시. 내려받아 브라우저로 열기
           make_latest: true

@@ -8,6 +8,15 @@ A Claude Agent Skill that turns a product launch into a single, self-contained, 
 ![preview](docs/preview.png)
 <sub>미리보기는 이미지 자리표시 상태입니다. 실제 결과물에는 제조사 공식 이미지가 들어갑니다.</sub>
 
+## 완성 예시
+
+이 스킬로 만든 결과물입니다. 내려받아 브라우저로 열면 됩니다.
+
+- [아이폰 듀오 출시 분석](https://github.com/Judy-0509/launch-brief/releases/latest/download/sample-iphone-duo.html) (스마트폰 · 폴더블)
+- [갤럭시 탭 S12 울트라 출시 분석](https://github.com/Judy-0509/launch-brief/releases/latest/download/sample-galaxy-tab-s12-ultra.html) (태블릿)
+
+<sub>예시 속 제품 이미지는 애플·삼성 뉴스룸의 보도용 이미지이며 저작권은 각 제조사에 있습니다. 분석 내용은 2026년 12월 14일 기준입니다.</sub>
+
 ## 무엇이 만들어지나
 
 | 영역 | 내용 |
@@ -77,6 +86,7 @@ skills/launch-brief/     ← 스킬 본체 (이 폴더를 ZIP으로 올리면 cl
   scripts/shot.py        검수용 스크린샷 (Playwright)
   scripts/img_tools.py   배경 제거, 라벨선 제거, 썸네일
   examples/                 완성 예시 데이터 (아이폰 듀오, 갤럭시 탭 S12 울트라)
+samples/                 완성 예시 HTML (Releases에 함께 첨부)
 tools/package_skill.py   dist/launch-brief.zip 생성
 ```
 
