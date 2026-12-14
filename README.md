@@ -101,7 +101,7 @@ open out/iphone-duo.html
 | 섹션·블록 구성 | 각 제품 JSON (`references/data-schema.md`) |
 | 레이아웃·디자인 자체 | `assets/template.html` |
 
-고친 뒤 `python tools/package_skill.py`로 ZIP을 다시 만들어 업로드하면 됩니다. 태그(`v1.1.0` 등)를 푸시하면 GitHub Actions가 Release에 ZIP을 자동으로 붙입니다.
+고친 뒤 `python tools/package_skill.py`로 ZIP을 다시 만들어 업로드하면 됩니다. 저장소에서는 `.claude-plugin/plugin.json`의 `version`을 올려 main에 푸시하면 GitHub Actions가 `v<버전>` Release를 만들고 ZIP을 붙입니다.
 
 ## 주의
 
