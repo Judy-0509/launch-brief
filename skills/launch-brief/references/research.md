@@ -42,6 +42,13 @@
 4. `press.groups`에서 플래그를 `스펙 / 기능·설계 / 그 외` 세 그룹으로 나누고, 행마다 다음을 쓴다.
    - `sent`: 그 주제를 다룬 기사 다수의 서술 방향. 국내와 해외 방향이 반대면 `m`(엇갈림).
    - `cap`: 기사에서 실제로 다룬 내용을 한 줄로.
+   웹 페이지를 요약해 읽는 도구(WebFetch 등)를 쓸 때는 기사마다 아래 프롬프트를 그대로 주면 플래그와 논조를 한 번에 받을 수 있다. 여러 기사를 한 번에 병렬로 요청하면 빠르다. 본문을 못 읽은 기사(빈 페이지, 차단)는 다른 기사로 바꾼다.
+   ```
+   For this article about <제품>, answer Y or N for whether it mentions each topic, as a compact line like "1Y 2N ...":
+   1 <플래그1>; 2 <플래그2>; ... 11 <플래그11>.
+   Then give overall tone toward the product (positive/neutral/negative), the headline and publication date.
+   ```
+   보도자료를 옮긴 기사는 요약 도구가 positive로 답하는 경우가 많다. 그대로 `g`로 두되, 가격 인상 등 한 쪽에 초점을 둔 기사는 직접 판단해 `b`로 바꾼다.
 5. 그룹 `summary`는 숫자로 확인되는 관찰 한 줄(예: "무게는 국내 언론이 주로 짚었다"). 빌드 후 실제 건수를 보고 문장을 맞춘다.
 6. 제목에 가격이 들어간 기사 수 등 보조 통계는 목소리 카드(국내 언론·해외 언론)에 쓴다.
 

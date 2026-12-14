@@ -1,0 +1,998 @@
+{
+  "slug": "galaxy-tab-s12-ultra",
+  "img_dir": "img/galaxy-tab-s12-ultra",
+  "meta": {
+    "title": "Galaxy Tab S12 Ultra 출시 분석",
+    "org": "",
+    "file_name": "GalaxyTabS12Ultra_출시분석_20261214",
+    "nav_title": "Galaxy Tab S12 Ultra",
+    "nav_sub": "출시 분석 · 2026.12",
+    "rail_foot": "기준일 2026.12.14<br>공개 9.30 · 출시 10.7"
+  },
+  "theme": {
+    "accent": "#0071e3",
+    "accent_dark": "#2997ff",
+    "series_en": "#00a3a3",
+    "hero_bg": "radial-gradient(38% 42% at 10% 30%, rgba(110,205,240,.38), rgba(110,205,240,0) 70%), radial-gradient(40% 45% at 92% 32%, rgba(165,105,232,.32), rgba(165,105,232,0) 70%), radial-gradient(50% 32% at 55% 92%, rgba(244,150,190,.30), rgba(244,150,190,0) 70%), #f5f6fa",
+    "hero_ink": "#111114",
+    "hero_muted": "#4a4a55",
+    "hero_card": "#f1f1f1",
+    "hero_line": "rgba(0,0,0,.12)",
+    "hero_accent": "#1428a0",
+    "hero_chip": "rgba(255,255,255,.78)",
+    "hero_title": "linear-gradient(180deg, #111114 35%, #3a3a4a 100%)",
+    "hero_tag": "linear-gradient(90deg, #1b9bd6, #d9579a 50%, #8344d6)",
+    "figure_bg": "#ebebeb",
+    "callout_dot": "#1428a0"
+  },
+  "hero": {
+    "eyebrow": "Samsung Newsroom · 2026년 9월 30일(현지) · 국내 10월 1일 공개",
+    "title": "Galaxy Tab S12 Ultra",
+    "tagline": "14.6형을 5.1mm에.",
+    "sub": "디멘시티 9500, 동영상 최대 23시간, 안드로이드 태블릿 최초 포토샵 기본 탑재.",
+    "chips": [
+      "<b>$1,399</b>부터 · 국내 <b>189만 9,700원</b>부터",
+      "10.7 한국·미국 등 동시 출시",
+      "S펜 기본 제공"
+    ],
+    "image": "hero",
+    "image_alt": "갤럭시 탭 S12 울트라와 S12+, S펜",
+    "strip": [
+      [
+        "14.6형",
+        "AMOLED 2X"
+      ],
+      [
+        "5.1mm",
+        "두께"
+      ],
+      [
+        "692g",
+        "무게"
+      ],
+      [
+        "23시간",
+        "동영상 재생"
+      ],
+      [
+        "+61%",
+        "NPU 성능(전작 대비)"
+      ]
+    ],
+    "note": "미국 가격 12GB·256GB Wi-Fi 기준 · 이미지 Samsung Newsroom"
+  },
+  "summary": {
+    "title": "겉은 전작 그대로, 값은 18.9% 올랐다.<br>그래도 아이패드 프로 13보다는 싸다.",
+    "items": [
+      {
+        "t": "같은 5.1mm에<br>새 칩과 포토샵",
+        "x": "두께·무게·배터리 용량은 전작과 같다. 디멘시티 9500으로 NPU 성능을 약 61% 높였고, 안드로이드 태블릿 최초로 포토샵을 기본 탑재했다.",
+        "go": "제품 보기"
+      },
+      {
+        "t": "화면과 배터리는 호평,<br>가격 인상은 비판",
+        "x": "초기 리뷰어는 최고의 안드로이드 태블릿이라면서도 전작과 차이가 작다고 봤다. 국내 소비자는 할인된 S11 울트라를 대안으로 꼽는다.",
+        "go": "반응 보기"
+      },
+      {
+        "t": "아이패드 프로 13보다<br>$100 싸고 113g 무겁다",
+        "x": "애플도 6월에 아이패드 프로 13을 $200 올려 두 플래그십의 가격 차는 $100 그대로다. 3분기 삼성 태블릿 점유율은 16.9%다(옴디아).",
+        "go": "경쟁 구도 보기"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "product",
+      "rail": "제품",
+      "title": "14.6형을 5.1mm에,<br>바뀐 건 칩과 소프트웨어",
+      "blocks": [
+        {
+          "lead": [
+            "삼성전자는 9월 30일(국내 10월 1일) <strong>갤럭시 탭 S12 울트라</strong>와 S12+를 공개했다.<br>울트라는 전작과 같은 14.6형·5.1mm·692g에 디멘시티 9500을 넣어 NPU 성능을 약 61% 높였다.<br>이번에는 기본형 없이 울트라와 플러스 두 모델만 나왔다."
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "전작과 같은 몸, 새로 들어간 것",
+          "image": "callout",
+          "view": [
+            1220,
+            430
+          ],
+          "at": [
+            280,
+            40,
+            644,
+            350
+          ],
+          "crop": [
+            78,
+            100,
+            644,
+            350
+          ],
+          "points": [
+            {
+              "n": 1,
+              "a": [
+                300,
+                320
+              ],
+              "side": "left",
+              "tx": 250,
+              "title": "14.6형 AMOLED 2X",
+              "lines": [
+                "2960×1848 · **120Hz**",
+                "최대 밝기 **1,600니트**",
+                "반사 방지는 별매 필름으로"
+              ]
+            },
+            {
+              "n": 2,
+              "a": [
+                690,
+                152
+              ],
+              "side": "right",
+              "tx": 950,
+              "ty": 30,
+              "title": "5.1mm · 692g",
+              "lines": [
+                "전작과 **같은 두께·무게**",
+                "**IP68** 방수방진",
+                "그레이 · 실버 2색"
+              ]
+            },
+            {
+              "n": 3,
+              "a": [
+                500,
+                213
+              ],
+              "side": "right",
+              "tx": 950,
+              "ty": 196,
+              "title": "S펜 기본 제공",
+              "lines": [
+                "**육각형** 디자인",
+                "블루투스는 여전히 미지원",
+                "노트 어시스트로 필기 요약"
+              ]
+            }
+          ],
+          "list": {
+            "label": "그 밖에",
+            "items": [
+              "디멘시티 9500(3nm) · 3D 베이퍼 챔버",
+              "NPU 61% · CPU 19% · GPU 17% 향상(전작 대비)",
+              "11,600mAh · 45W 충전",
+              "OS 업그레이드 최대 7회"
+            ]
+          }
+        },
+        {
+          "type": "features",
+          "title": "대화면으로 하는 일",
+          "items": [
+            {
+              "img": "f_display",
+              "badge": "14.6형",
+              "name": "대화면 필기",
+              "cap": "넓은 화면에 S펜으로 바로 적는다"
+            },
+            {
+              "img": "f_multi",
+              "badge": "<b>Galaxy AI</b> 노트 어시스트",
+              "name": "필기 요약 · 멀티 윈도우",
+              "cap": "화면 3분할, 손글씨 노트를 AI가 요약"
+            },
+            {
+              "img": "f_photoshop",
+              "badge": "안드로이드 태블릿 최초",
+              "name": "포토샵 기본 탑재",
+              "cap": "포토샵 모바일 프리미엄 4개월 무료"
+            },
+            {
+              "img": "f_spen",
+              "badge": "S펜 포함",
+              "name": "드로잉",
+              "cap": "펜을 따로 사지 않아도 된다"
+            },
+            {
+              "img": "f_keyboard",
+              "badge": "별매",
+              "name": "프로 키보드",
+              "cap": "알루미늄 키보드에 갤럭시 AI 전용 키"
+            },
+            {
+              "img": "f_battery",
+              "badge": "배터리",
+              "name": "최대 23시간",
+              "cap": "동영상 기준, 45W로 약 95분 완충"
+            }
+          ],
+          "note": "이미지: Samsung Newsroom 공식 이미지. 약 80만원 상당 앱 혜택(구글 AI 프로 6개월, 노타빌리티 등)을 함께 제공한다."
+        }
+      ]
+    },
+    {
+      "id": "reaction",
+      "rail": "반응",
+      "title": "리뷰어는 최고의 안드로이드 태블릿.<br>값을 올릴 만큼 달라졌는지는 의문",
+      "blocks": [
+        {
+          "type": "voices",
+          "items": [
+            {
+              "cls": "en",
+              "who": "초기 리뷰어",
+              "when": "해외 리뷰 · 9~11월",
+              "say": [
+                "최고의 안드로이드 태블릿,",
+                "작년 모델과 거의 같다"
+              ],
+              "x": "Tom's Guide·T3는 최고의 안드로이드 태블릿으로 꼽았다. PhoneArena는 작년 태블릿을 올해 가격에 판다고 평했다.",
+              "tags": [
+                "TomsGuide",
+                "T3",
+                "PhoneArena"
+              ]
+            },
+            {
+              "cls": "kr",
+              "who": "소비자",
+              "when": "클리앙 · 루리웹",
+              "say": [
+                "할인된 S11 울트라가",
+                "더 낫지 않나"
+              ],
+              "x": "디멘시티 9400+와 9500 말고는 차이가 없다며 전작 할인을 고민하는 글이 이어졌다. 너무 비싸 저가 중국 태블릿으로 옮긴다는 반응도 있다.",
+              "tags": [
+                "클리앙",
+                "루리웹",
+                "가격",
+                "전작비교"
+              ]
+            },
+            {
+              "cls": "kr",
+              "who": "국내 언론",
+              "when": "공개 기사 15건",
+              "say": [
+                "안드로이드 최초",
+                "포토샵 탑재"
+              ],
+              "x": "대부분 삼성 발표 내용을 전하며 포토샵·배터리·AI를 앞세웠다. 인상 폭을 따로 짚은 곳은 머니투데이·글로벌이코노믹 2곳이다.",
+              "tags": [
+                "포토샵",
+                "배터리",
+                "국내출시"
+              ]
+            },
+            {
+              "cls": "en",
+              "who": "해외 언론",
+              "when": "공개 기사 15건",
+              "say": [
+                "더 얇고 빨라졌지만,",
+                "더 비싸졌다"
+              ],
+              "x": "가격을 다룬 기사 대부분이 전작 대비 $100~200 인상을 짚었다. 업그레이드가 소폭이라는 평가가 많았다.",
+              "tags": [
+                "가격인상",
+                "IP68",
+                "아이패드"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "topics",
+          "title": "출시 후 반응 지형",
+          "sub": "초기 리뷰와 소비자 커뮤니티를 종합",
+          "zones": [
+            {
+              "key": "good",
+              "label": "호평",
+              "items": [
+                {
+                  "icon": "eye",
+                  "name": "화면",
+                  "q": "14.6형 AMOLED는 태블릿 중 최고 수준이라는 평가",
+                  "tags": [
+                    "TomsGuide",
+                    "GSMArena",
+                    "TechRadar"
+                  ]
+                },
+                {
+                  "icon": "battery",
+                  "name": "배터리",
+                  "q": "오래간다는 평이 리뷰 전반에서 반복",
+                  "tags": [
+                    "TechRadar",
+                    "GSMArena"
+                  ]
+                },
+                {
+                  "icon": "split",
+                  "name": "S펜 · DeX",
+                  "q": "S펜 기본 제공과 DeX 멀티태스킹이 생산성을 받친다",
+                  "tags": [
+                    "TrustedReviews",
+                    "GSMArena"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "mixed",
+              "label": "엇갈림",
+              "items": [
+                {
+                  "icon": "chip",
+                  "name": "성능",
+                  "q": "충분히 빠르지만 전작 대비 체감은 작고 아이패드 프로에는 못 미친다",
+                  "tags": [
+                    "TomsGuide",
+                    "TechRadar"
+                  ]
+                },
+                {
+                  "icon": "box",
+                  "name": "키보드 의존",
+                  "q": "별매 프로 키보드가 있어야 제 역할을 한다",
+                  "tags": [
+                    "GSMArena",
+                    "PhoneArena"
+                  ]
+                },
+                {
+                  "icon": "apps",
+                  "name": "노트북 대체",
+                  "q": "앱 최적화가 부족해 노트북을 대신하기는 아직 어렵다",
+                  "tags": [
+                    "TechAdvisor",
+                    "GSMArena"
+                  ]
+                }
+              ]
+            },
+            {
+              "key": "bad",
+              "label": "우려",
+              "items": [
+                {
+                  "icon": "tag",
+                  "name": "가격",
+                  "q": "미국 $200(출시가 기준), 국내 18.9% 인상",
+                  "tags": [
+                    "PhoneArena",
+                    "머니투데이",
+                    "루리웹"
+                  ]
+                },
+                {
+                  "icon": "link",
+                  "name": "전작과 동일",
+                  "q": "외관·무게·배터리 용량이 그대로라 S11 울트라 사용자는 바꿀 이유가 적다",
+                  "tags": [
+                    "AndroidHeadlines",
+                    "Engadget",
+                    "클리앙"
+                  ]
+                },
+                {
+                  "icon": "eye",
+                  "name": "반사 방지 제외",
+                  "q": "사양에서 반사 방지 디스플레이가 빠지고 별매 필름으로 대체",
+                  "tags": [
+                    "AndroidPolice",
+                    "TechAdvisor"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "press",
+          "title": "공개 첫날 언론 반응",
+          "sub": "2026년 9월 30일~10월 1일 기사 국내 15건 · 해외 15건, 주제별 언급 수와 논조",
+          "flags": [
+            "price",
+            "display",
+            "design",
+            "chip",
+            "battery",
+            "spen",
+            "ai",
+            "apps",
+            "ipad",
+            "korea",
+            "ip68"
+          ],
+          "articles": {
+            "kr": [
+              [
+                "머니투데이",
+                "YNNNYNYYNYN",
+                "b"
+              ],
+              [
+                "이코노믹리뷰",
+                "YYYYYYYYNYN",
+                "g"
+              ],
+              [
+                "뉴스티앤티",
+                "YYYYYYYYNYN",
+                "g"
+              ],
+              [
+                "파이낸셜포스트",
+                "YNNYYNYYNYN",
+                "g"
+              ],
+              [
+                "서울타임즈뉴스",
+                "YYYYYYYYNYN",
+                "g"
+              ],
+              [
+                "디일렉",
+                "NYYYYYYYNYN",
+                "n"
+              ],
+              [
+                "데일리한국",
+                "YYYYYYYYNYN",
+                "g"
+              ],
+              [
+                "아이뉴스24",
+                "YYYYYYYYNYN",
+                "g"
+              ],
+              [
+                "글로벌이코노믹",
+                "YYYYNYNYYNY",
+                "n"
+              ],
+              [
+                "뉴데일리",
+                "YYYYYYYYNYN",
+                "g"
+              ],
+              [
+                "데일리e뉴스",
+                "YYYYYYYYNYN",
+                "g"
+              ],
+              [
+                "뉴시스",
+                "YYYNYYYYNYN",
+                "g"
+              ],
+              [
+                "톱스타뉴스",
+                "YYYYYYYYNYN",
+                "g"
+              ],
+              [
+                "키즈맘",
+                "YYYYYYYYNYN",
+                "g"
+              ],
+              [
+                "TTL뉴스",
+                "YYYYYYYYYYN",
+                "g"
+              ]
+            ],
+            "en": [
+              [
+                "9to5Google",
+                "YYYYNYNYNNY",
+                "n"
+              ],
+              [
+                "Android Central",
+                "YYYYYYYYNNY",
+                "g"
+              ],
+              [
+                "GSMArena",
+                "YYNYYYYNNNN",
+                "n"
+              ],
+              [
+                "Engadget",
+                "YYYYYNNNNNY",
+                "b"
+              ],
+              [
+                "PhoneArena",
+                "YYYYYYYYNNY",
+                "n"
+              ],
+              [
+                "TechRadar",
+                "YYYYYYYNYNY",
+                "n"
+              ],
+              [
+                "SamMobile",
+                "YNNYYNNNNNN",
+                "n"
+              ],
+              [
+                "Neoteo",
+                "NYYYYYYYNNN",
+                "n"
+              ],
+              [
+                "Zamin",
+                "YYNYYYYNNNN",
+                "n"
+              ],
+              [
+                "AndroidPure",
+                "YYYYYYYYNNY",
+                "n"
+              ],
+              [
+                "Android Police",
+                "YYYYYYYYYNY",
+                "n"
+              ],
+              [
+                "Tom's Guide",
+                "YYYYYNNNYNN",
+                "g"
+              ],
+              [
+                "TechJournal",
+                "YYYYYYNYNNY",
+                "n"
+              ],
+              [
+                "Digital Trends",
+                "YYYYYYNYYNY",
+                "n"
+              ],
+              [
+                "Android Headlines",
+                "YYYYYYYYNNY",
+                "n"
+              ]
+            ]
+          },
+          "groups": [
+            {
+              "name": "스펙",
+              "summary": "가격·칩·배터리·화면은 30건 중 27~28건이 다뤘다. IP68은 해외 기사에서 주로 나왔다.",
+              "rows": [
+                {
+                  "flag": "price",
+                  "label": "가격",
+                  "sent": "b",
+                  "cap": "해외는 전작 대비 $100~200 인상을, 국내는 189만 9,700원부터라는 출고가를 주로 전달"
+                },
+                {
+                  "flag": "display",
+                  "label": "화면",
+                  "sent": "g",
+                  "cap": "14.6형 AMOLED 대화면과 최대 1,600니트를 장점으로 소개"
+                },
+                {
+                  "flag": "chip",
+                  "label": "칩 · 성능",
+                  "sent": "m",
+                  "cap": "국내는 NPU 61% 향상을 앞세웠고, 해외 일부는 체감 향상이 작다고 지적"
+                },
+                {
+                  "flag": "battery",
+                  "label": "배터리",
+                  "sent": "g",
+                  "cap": "동영상 최대 23시간, 45W 충전을 긍정적으로 소개"
+                },
+                {
+                  "flag": "design",
+                  "label": "두께 · 디자인",
+                  "sent": "n",
+                  "cap": "전작과 같은 5.1mm·외관이라는 점을 국내외 모두 확인"
+                },
+                {
+                  "flag": "ip68",
+                  "label": "IP68",
+                  "sent": "n",
+                  "cap": "방수방진 등급을 사양으로 전달"
+                }
+              ]
+            },
+            {
+              "name": "기능 · 앱",
+              "summary": "포토샵 기본 탑재가 국내 기사 제목의 단골이었다.",
+              "rows": [
+                {
+                  "flag": "apps",
+                  "label": "포토샵 · 앱",
+                  "sent": "g",
+                  "cap": "안드로이드 태블릿 최초 포토샵과 약 80만원 상당 앱 혜택"
+                },
+                {
+                  "flag": "spen",
+                  "label": "S펜",
+                  "sent": "g",
+                  "cap": "S펜 기본 제공과 육각형 디자인"
+                },
+                {
+                  "flag": "ai",
+                  "label": "갤럭시 AI",
+                  "sent": "n",
+                  "cap": "멀티 윈도우 3분할, 노트 어시스트 요약 등 기능 소개 위주"
+                }
+              ]
+            },
+            {
+              "name": "그 외",
+              "summary": "아이패드와의 비교는 해외 리뷰형 기사에서 주로 나왔다.",
+              "rows": [
+                {
+                  "flag": "korea",
+                  "label": "국내 출시",
+                  "sent": "n",
+                  "cap": "10월 7일 출시와 국내 출고가를 전달"
+                },
+                {
+                  "flag": "ipad",
+                  "label": "아이패드 비교",
+                  "sent": "n",
+                  "cap": "아이패드 프로의 대안이지만 성능은 못 미친다는 언급"
+                }
+              ]
+            }
+          ],
+          "note": "주제별 논조는 해당 주제를 다룬 기사 다수의 서술 방향으로 판정했다. 엇갈림은 국내와 해외의 방향이 다른 경우."
+        }
+      ]
+    },
+    {
+      "id": "competition",
+      "rail": "경쟁 구도",
+      "title": "아이패드 프로 13보다 $100 싸고<br>113g 무거운 14.6형",
+      "blocks": [
+        {
+          "lead": [
+            "옴디아에 따르면 3분기 세계 태블릿 출하는 3,200만 대로 23% 줄었다.<br>애플(36.0%)과 삼성(16.9%) 모두 20% 넘게 줄었고, 레노버만 12% 늘었다.<br>애플이 6월 아이패드 프로 13을 <strong>$1,499로 $200 올리면서</strong>, 두 회사 플래그십의 가격 차는 $100로 그대로다."
+          ]
+        },
+        {
+          "type": "spec",
+          "title": "주요 태블릿 사양 비교",
+          "groups": [
+            {
+              "label": "13~14형 프리미엄",
+              "span": 3,
+              "cls": "core"
+            },
+            {
+              "label": "참고",
+              "span": 2,
+              "cls": "ref"
+            }
+          ],
+          "models": [
+            {
+              "name": "탭 S12 울트라",
+              "img": "t_s12u",
+              "cls": "ss"
+            },
+            {
+              "name": "아이패드 프로 13 (M5)",
+              "img": "t_ipadpro",
+              "cls": "core"
+            },
+            {
+              "name": "탭 S11 울트라 (전작)",
+              "img": "t_s11u",
+              "cls": "core"
+            },
+            {
+              "name": "탭 S12+",
+              "img": "t_s12p",
+              "cls": "ref",
+              "gap": true
+            },
+            {
+              "name": "아이패드 에어 13 (M4)",
+              "img": "t_ipadair",
+              "cls": "ref"
+            }
+          ],
+          "rows": [
+            {
+              "label": "미국 가격",
+              "cells": [
+                "$1,399",
+                "$1,499",
+                "$1,299",
+                "$1,199",
+                "$949"
+              ],
+              "star": [
+                0
+              ]
+            },
+            {
+              "label": "국내 가격",
+              "cells": [
+                "189만 9,700원",
+                "249만 9,000원",
+                "174만 9,000원",
+                "154만 9,900원",
+                "—"
+              ],
+              "star": [
+                0
+              ]
+            },
+            {
+              "label": "화면",
+              "cells": [
+                "14.6형 AMOLED",
+                "13형 탠덤 OLED",
+                "14.6형 AMOLED",
+                "12.6형 AMOLED",
+                "13형 LCD"
+              ],
+              "star": [
+                0
+              ]
+            },
+            {
+              "label": "두께",
+              "cells": [
+                "5.1mm",
+                "5.1mm",
+                "5.1mm",
+                "5.3mm",
+                "6.1mm"
+              ]
+            },
+            {
+              "label": "무게",
+              "cells": [
+                "692g",
+                "579g",
+                "692g",
+                "553g",
+                "616g"
+              ]
+            },
+            {
+              "label": "칩",
+              "cells": [
+                "디멘시티 9500",
+                "M5",
+                "디멘시티 9400+",
+                "디멘시티 9500",
+                "M4"
+              ]
+            },
+            {
+              "label": "배터리(제조사 표기)",
+              "cells": [
+                "11,600mAh<br>동영상 23시간",
+                "38.99Wh<br>최대 10시간",
+                "11,600mAh",
+                "10,600mAh<br>동영상 21시간",
+                "36.59Wh<br>최대 10시간"
+              ]
+            },
+            {
+              "label": "펜",
+              "cells": [
+                "S펜 기본 제공",
+                "별매",
+                "S펜 기본 제공",
+                "S펜 기본 제공",
+                "별매"
+              ],
+              "star": [
+                0
+              ]
+            },
+            {
+              "label": "방수방진",
+              "cells": [
+                "IP68",
+                "없음",
+                "IP68",
+                "IP68",
+                "없음"
+              ],
+              "star": [
+                0
+              ]
+            },
+            {
+              "label": "저장장치 확장",
+              "cells": [
+                "microSD 최대 2TB",
+                "없음",
+                "microSD",
+                "microSD",
+                "없음"
+              ],
+              "star": [
+                0
+              ]
+            },
+            {
+              "label": "출시",
+              "cells": [
+                "2026.10",
+                "2025.10",
+                "2025.9",
+                "2026.10",
+                "2026.3"
+              ]
+            }
+          ],
+          "note": "★ 아이패드 프로 13(M5) 대비 우위 · 가격은 최저 용량 Wi-Fi 기준, 애플은 2026년 6월·S11 울트라는 4월 인상 후 가격 · 배터리 시간은 제조사마다 측정 방식이 달라 직접 비교하지 않는다 · — 확인되지 않음"
+        },
+        {
+          "type": "positioning",
+          "title": "가격 × 무게 포지셔닝",
+          "legend": [
+            "2026년 3분기 태블릿 출하 점유율(옴디아): 애플 36.0% · 삼성 16.9% · 레노버 12.7%"
+          ],
+          "x": {
+            "label": "미국 출고가(최저 용량)",
+            "min": 900,
+            "max": 1600,
+            "step": 100
+          },
+          "y": {
+            "label": "무게",
+            "min": 520,
+            "max": 720,
+            "step": 40
+          },
+          "points": [
+            {
+              "name": "S12 울트라",
+              "img": "t_s12u",
+              "x": 1399,
+              "y": 692,
+              "ss": true,
+              "d": "$1,399 · 692g · 14.6형 · 국내 189만 9,700원"
+            },
+            {
+              "name": "아이패드 프로 13",
+              "img": "t_ipadpro",
+              "x": 1499,
+              "y": 579,
+              "d": "$1,499 · 579g · 13형 · 국내 249만 9,000원"
+            },
+            {
+              "name": "S11 울트라(전작)",
+              "img": "t_s11u",
+              "x": 1299,
+              "y": 692,
+              "d": "$1,299(인상 후) · 692g · 외관은 S12 울트라와 같음"
+            },
+            {
+              "name": "탭 S12+",
+              "img": "t_s12p",
+              "x": 1199,
+              "y": 553,
+              "d": "$1,199 · 553g · 12.6형"
+            },
+            {
+              "name": "아이패드 에어 13",
+              "img": "t_ipadair",
+              "x": 949,
+              "y": 616,
+              "d": "$949 · 616g · 13형 LCD"
+            }
+          ],
+          "link": {
+            "from": 1,
+            "to": 0,
+            "label": "−$100 · +113g"
+          },
+          "note": "전작 S11 울트라는 외관이 같아 S12 울트라 이미지를 썼다. 점유율은 브랜드 기준이다."
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "sources": [
+      [
+        [
+          "삼성전자 뉴스룸 · 갤럭시 탭 S12 시리즈 공개(2026.10.1)",
+          "https://news.samsung.com/kr/%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90-%EA%B0%A4%EB%9F%AD%EC%8B%9C-%ED%83%AD-s12-%EC%8B%9C%EB%A6%AC%EC%A6%88-%EA%B3%B5%EA%B0%9C"
+        ],
+        [
+          "Samsung Global Newsroom(2026.9.30)",
+          "https://news.samsung.com/global/samsung-introduces-galaxy-tab-s12-series-the-ultimate-productivity-powerhouse-built-for-growth"
+        ]
+      ],
+      [
+        [
+          "Omdia · Q3 2026 태블릿 출하(2026.11.5)",
+          "https://omdia.tech.informa.com/pr/2026/nov/global-tablet-shipments-fall-23percent-to-32-million-in-q3-2026"
+        ],
+        [
+          "MacRumors · iPad Pro 가격",
+          "https://www.macrumors.com/roundup/ipad-pro/"
+        ],
+        [
+          "Apple iPad Air 사양",
+          "https://www.apple.com/ipad-air/specs/"
+        ]
+      ],
+      [
+        [
+          "머니투데이 · 가격 25% 인상",
+          "https://www.mt.co.kr/tech/2026/10/01/2026100110264919929"
+        ],
+        [
+          "PhoneArena · 미국 가격 인상",
+          "https://www.phonearena.com/news/galaxy-tab-s12-ultra-and-s12-hit-us-stores-with-a-100-price-hike-youll-feel_id183896"
+        ],
+        [
+          "Android Police · 반사 방지 제외",
+          "https://www.androidpolice.com/the-galaxy-tab-quietly-losing-everything-that-made-it-special/"
+        ]
+      ],
+      [
+        [
+          "Tom's Guide",
+          "https://www.tomsguide.com/computing/android-tablets/samsung-galaxy-tab-s12-ultra-review"
+        ],
+        [
+          "GSMArena",
+          "https://www.gsmarena.com/samsung_galaxy_tab_s12_ultra-review-3005p6.php"
+        ],
+        [
+          "TechRadar",
+          "https://www.techradar.com/tablets/samsung-galaxy-tab-s12-ultra-review"
+        ],
+        [
+          "TechAdvisor",
+          "https://www.techadvisor.com/article/3288416/samsung-galaxy-tab-s12-ultra-review.html"
+        ],
+        [
+          "PhoneArena 리뷰",
+          "https://www.phonearena.com/reviews/samsung-galaxy-tab-s12-ultra-review_id8048"
+        ],
+        [
+          "T3",
+          "https://www.t3.com/tech/tablets/samsung-galaxy-tab-s12-ultra-review"
+        ]
+      ],
+      [
+        [
+          "클리앙 · S11/S12 고민",
+          "https://www.clien.net/service/board/kin/19215335"
+        ],
+        [
+          "루리웹",
+          "https://bbs.ruliweb.com/community/board/300142/read/30619486"
+        ]
+      ]
+    ],
+    "methods": [
+      "언론 반응: 9월 30일~10월 1일 공개 기사 국내 15건 · 해외 15건. 기사별 11개 주제의 언급 여부와 논조를 분석자가 판정했다.",
+      "소비자 반응: 커뮤니티 게시글에서 반복된 의견을 정리했다. 수치는 집계하지 않았다.",
+      "가격: 최저 용량 Wi-Fi 모델 출고가. 국내 인상률(18.9%)은 S11 울트라 출시가 대비.",
+      "★: 아이패드 프로 13(M5) 대비 우위 항목.",
+      "이미지: Samsung Newsroom, Apple Newsroom 공식 이미지."
+    ]
+  }
+}

@@ -76,7 +76,7 @@ skills/launch-brief/     ← 스킬 본체 (이 폴더를 ZIP으로 올리면 cl
   scripts/build.py       JSON + 이미지 → 단일 HTML
   scripts/shot.py        검수용 스크린샷 (Playwright)
   scripts/img_tools.py   배경 제거, 라벨선 제거, 썸네일
-  examples/iphone-duo.json  완성 예시 데이터
+  examples/                 완성 예시 데이터 (아이폰 듀오, 갤럭시 탭 S12 울트라)
 tools/package_skill.py   dist/launch-brief.zip 생성
 ```
 

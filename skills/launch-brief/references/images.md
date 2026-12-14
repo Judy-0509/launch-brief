@@ -20,6 +20,9 @@
    - 페이지에 CSS를 넣어 이미지만 꽉 차게 만든다:
      `html,body{margin:0;background:#fff!important;overflow:hidden}img{width:100vw!important;height:100vh!important;object-fit:contain!important;display:block;background:#fff}`
    - 스크린샷을 저장하고, 끝나면 창 크기를 원래대로 돌린다.
+   - 여러 장은 브라우저 일괄 실행(browser_batch 등)으로 `이동 → CSS 주입 → 스크린샷`을 묶어 한 번에 받는다.
+   - 창 비율과 원본 비율이 다르면 위아래(또는 좌우)에 흰 띠가 생긴다. 페이지 제목의 원본 크기(예: 1000×642)로 띠 위치를 계산해 잘라낸다.
+   - 스크린샷은 보통 폭 800px 안팎으로 저장된다. 히어로처럼 크게 쓰는 이미지는 원본 비율에 맞춘 창으로 받는다.
 4. 사용자가 허용한 범위에서만 내려받거나 화면을 조작한다. 접근이 차단된 사이트는 우회하지 않고 다른 출처를 찾거나 사용자에게 파일을 요청한다.
 5. 이미지 출처를 `footer.methods` 또는 해당 블록 `note`에 적는다.
 
@@ -43,5 +46,7 @@ thumb(fade_bottom(knock(crop, 236, 14)), "img/<slug>/t_fold8.webp")
 - `inpaint_segments(im, [((x1,y1),(x2,y2)), ...])`: 자동으로 안 지워진 선을 좌표로 지운다. 확대 격자 이미지를 만들어 좌표를 읽는다.
 - `fill_edge(im)`: 캡처 오른쪽 끝에 생기는 1~2px 회색 선 제거.
 - `thumb(im, path, h=200)`: 투명 여백을 잘라 높이 200px로 저장.
+- 전작처럼 외관이 같은 제품은 같은 썸네일을 써도 되지만, 차트 `note`에 그렇게 했다고 적는다.
+- 제조사 보도 이미지 안에 둥근 회색 패널이 있으면(삼성 뉴스룸 등) 콜아웃은 패널 안쪽만 `crop`하고 `figure_bg`를 패널색과 맞춘다.
 
 가공 후 썸네일들을 한 장에 확대해 붙여 놓고 직접 보며 확인한다(남은 선, 잘린 부분, 배경 얼룩).

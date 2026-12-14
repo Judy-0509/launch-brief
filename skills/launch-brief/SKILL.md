@@ -23,14 +23,14 @@ description: 신제품 발표(스마트폰·태블릿·웨어러블·노트북 �
 
 ```
 <work>/
-  data/<slug>.json      내용 (examples/iphone-duo.json을 복사해서 시작)
+  data/<slug>.json      내용 (examples/ 중 가까운 예시를 복사해서 시작)
   img/<slug>/           이미지 (이름 = JSON의 img/image 값, 썸네일은 t_ 로 시작)
   out/                  빌드 결과
 ```
 
 ```bash
 pip install jinja2 pillow fonttools brotli opencv-python-headless playwright   # 없는 것만 (리눅스 샌드박스는 --break-system-packages)
-mkdir -p data img/<slug> && cp $SKILL/examples/iphone-duo.json data/<slug>.json
+mkdir -p data img/<slug> && cp $SKILL/examples/<가까운 예시>.json data/<slug>.json
 ```
 
 ## 순서
@@ -39,7 +39,7 @@ mkdir -p data img/<slug> && cp $SKILL/examples/iphone-duo.json data/<slug>.json
 2. **리서치.** `references/research.md`의 체크리스트대로 공식 발표, 경쟁작 사양, 시장 데이터, 초기 리뷰, 소비자 반응을 모은다. 모든 수치는 출처 기사로 확인한다. 확인 못 한 값은 `—`.
 3. **언론 30건 코딩.** 같은 파일의 규칙대로 국내 15·해외 15건을 주제 플래그(`"YNY…"`)와 논조로 기록한다. 건수·막대는 빌드가 계산하므로 손으로 세지 않는다.
 4. **이미지.** `references/images.md`. 공식 이미지를 우선 쓰고, 가공은 `scripts/img_tools.py`.
-5. **JSON 작성.** `references/data-schema.md`를 보고 예시 파일의 모든 텍스트를 새 제품 내용으로 바꾼다. 예시(아이폰 듀오) 문장이 남지 않게 끝까지 훑는다. 쓰지 않는 블록은 지운다.
+5. **JSON 작성.** `references/data-schema.md`를 보고 예시 파일의 모든 텍스트를 새 제품 내용으로 바꾼다. 예시 제품의 문장이 남지 않게 끝까지 훑는다. 쓰지 않는 블록은 지운다. 카테고리가 다르면 사양표 행(태블릿: 펜·저장장치 확장, 노트북: 메모리·포트 등)과 차트 축을 바꾼다.
 6. **테마.** 발표 초대장·키비주얼 색으로 `theme.hero_*`를 정한다(`references/style-guide.md`).
 7. **빌드.** 이미지가 다 모이기 전에는 `--placeholder`로 초안을 먼저 확인할 수 있다.
    ```bash
@@ -69,4 +69,5 @@ mkdir -p data img/<slug> && cp $SKILL/examples/iphone-duo.json data/<slug>.json
 | `references/images.md` | 이미지 확보·가공할 때 |
 | `references/data-schema.md` | JSON을 쓸 때 (블록별 필드) |
 | `references/style-guide.md` | 문장 쓰기, 테마 정하기, 메일 초안 |
-| `examples/iphone-duo.json` | 완성 예시. 구조를 그대로 따라 한다 |
+| `examples/iphone-duo.json` | 완성 예시 (스마트폰·폴더블). 구조를 그대로 따라 한다 |
+| `examples/galaxy-tab-s12-ultra.json` | 완성 예시 (태블릿). 사양표 행·차트 축을 카테고리에 맞게 바꾼 예 |
